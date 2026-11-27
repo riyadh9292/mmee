@@ -16,11 +16,11 @@ warn() { echo -e "${YELLOW}⚠${NC} $1"; }
 error() { echo -e "${RED}✗${NC} $1" >&2; }
 
 # Get current branch
-CURRENT_BRANCH=$(git rev-parse --abbrev-ref HEAD)
+CURRENT_BRANCH=$(git branch --show-current)
 info "Current branch: $CURRENT_BRANCH"
 
-# Check if there are changes
-if git diff --quiet && git diff --cached --quiet; then
+# Check if there are changes (porcelain output includes untracked files)
+if [ -z "$(git status --porcelain)" ]; then
     warn "No changes to commit"
     exit 0
 fi

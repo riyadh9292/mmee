@@ -17,15 +17,16 @@ Automatically activate when the user:
 
 ## Workflow
 
-**ALWAYS use the script** - do NOT use manual git commands:
+**ALWAYS use the script** - do NOT use manual git commands. Run it from the repo root.
 
+Prefer passing a message: review `git status` and the diff first, then write a conventional commit message that describes the actual change:
 ```bash
-bash skills/git-pushing/scripts/smart_commit.sh
+bash .claude/skills/git-pushing/scripts/smart_commit.sh "feat: add feature"
 ```
 
-With custom message:
+Without a message, the script generates a generic one (e.g. `feat(app): update 3 file(s)`):
 ```bash
-bash skills/git-pushing/scripts/smart_commit.sh "feat: add feature"
+bash .claude/skills/git-pushing/scripts/smart_commit.sh
 ```
 
-Script handles: staging, conventional commit message, Claude footer, push with -u flag.
+Script handles: staging (including new untracked files), conventional commit message, Claude footer, push with -u flag.
