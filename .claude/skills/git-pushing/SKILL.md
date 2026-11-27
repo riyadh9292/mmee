@@ -24,9 +24,9 @@ Prefer passing a message: review `git status` and the diff first, then write a c
 bash .claude/skills/git-pushing/scripts/smart_commit.sh "feat: add feature"
 ```
 
-Without a message, the script generates a generic one (e.g. `feat(app): update 3 file(s)`):
+Without a message, the script asks `claude -p` (Haiku, no tools, hooks disabled) to write one from the staged diff. If `claude` is missing or fails, it falls back to a generic one (e.g. `feat(app): update 3 file(s)`):
 ```bash
 bash .claude/skills/git-pushing/scripts/smart_commit.sh
 ```
 
-Script handles: staging (including new untracked files), conventional commit message, Claude footer, push with -u flag.
+Script handles: staging (including new untracked files), conventional commit message (provided, Claude-generated, or generic fallback), Claude footer, push with -u flag.

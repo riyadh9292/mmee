@@ -74,36 +74,59 @@ determine_scope() {
     fi
 }
 
+# Ask Claude (print mode) to write a message from the staged diff.
+# Prints nothing on failure so the caller can fall back to the heuristic.
+generate_ai_message() {
+    command -v claude >/dev/null 2>&1 || return 0
+
+    # Hooks disabled so the project's Stop hook doesn't fire on every commit
+    { git diff --cached --stat; echo; git diff --cached; } | head -c 20000 | claude -p \
+        --model haiku \
+        --tools "" \
+        --no-session-persistence \
+        --settings '{"disableAllHooks": true}' \
+        "Write a single-line conventional commit message (type(scope): description, max 72 chars, lowercase, imperative mood) for the git diff on stdin. Output ONLY the message, no quotes, no explanation." \
+        2>/dev/null | head -1 | tr -d '`"' | sed -E 's/^[[:space:]]+//; s/[[:space:]]+$//'
+}
+
 # Generate commit message if not provided
-if [ -z "$1" ]; then
-    COMMIT_TYPE=$(determine_commit_type "$STAGED_FILES")
-    SCOPE=$(determine_scope "$STAGED_FILES")
-
-    # Count files changed
-    NUM_FILES=$(echo "$STAGED_FILES" | wc -l | xargs)
-
-    # Generate description based on changes
-    if [ "$COMMIT_TYPE" = "docs" ]; then
-        DESCRIPTION="update documentation"
-    elif [ "$COMMIT_TYPE" = "test" ]; then
-        DESCRIPTION="update tests"
-    elif [ "$COMMIT_TYPE" = "chore" ]; then
-        DESCRIPTION="update dependencies"
-    else
-        DESCRIPTION="update $NUM_FILES file(s)"
-    fi
-
-    # Build commit message
-    if [ -n "$SCOPE" ]; then
-        COMMIT_MSG="${COMMIT_TYPE}(${SCOPE}): ${DESCRIPTION}"
-    else
-        COMMIT_MSG="${COMMIT_TYPE}: ${DESCRIPTION}"
-    fi
-
-    info "Generated commit message: $COMMIT_MSG"
-else
+if [ -n "$1" ]; then
     COMMIT_MSG="$1"
     info "Using provided message: $COMMIT_MSG"
+else
+    info "Generating commit message with Claude..."
+    COMMIT_MSG=$(generate_ai_message || true)
+
+    if [ -n "$COMMIT_MSG" ]; then
+        info "Claude commit message: $COMMIT_MSG"
+    else
+        warn "Claude unavailable, falling back to generic message"
+        COMMIT_TYPE=$(determine_commit_type "$STAGED_FILES")
+        SCOPE=$(determine_scope "$STAGED_FILES")
+
+        # Count files changed
+        NUM_FILES=$(echo "$STAGED_FILES" | wc -l | xargs)
+
+        # Generate description based on changes
+        if [ "$COMMIT_TYPE" = "docs" ]; then
+            DESCRIPTION="update documentation"
+        elif [ "$COMMIT_TYPE" = "test" ]; then
+            DESCRIPTION="update tests"
+        elif [ "$COMMIT_TYPE" = "chore" ]; then
+            DESCRIPTION="update dependencies"
+        else
+            DESCRIPTION="update $NUM_FILES file(s)"
+        fi
+
+        # Build commit message
+        if [ -n "$SCOPE" ]; then
+            COMMIT_MSG="${COMMIT_TYPE}(${SCOPE}): ${DESCRIPTION}"
+        else
+            COMMIT_MSG="${COMMIT_TYPE}: ${DESCRIPTION}"
+        fi
+
+        info "Generated commit message: $COMMIT_MSG"
+    fi
 fi
 
 # Create commit with Claude Code footer
