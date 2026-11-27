@@ -1,0 +1,21 @@
+[   24969ms] [INFO] {browserVersion: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Ap…KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36} {file: /index.js} {_label: INFO} storeTid: no auth token, leaving existing TID in place @ https://edition.cnn.com/:19992
+[   25114ms] [LOG] AdFuelError event fired: CustomEvent @ https://edition.cnn.com/media/sites/js/bundles/cnn-edition-adfuel-body-f5f29a92b42af7c045a57b85f77667e4f871a89098f7fff2468fd5b7c9fcd250.min.js:0
+[   25292ms] [LOG] CEP Topic Collection:  [Object, Object, Object] @ https://edition.cnn.com/media/sites/js/bundles/cnn-edition-adfuel-3149d6d8fccd699a3381ccc0c9dae703c55898453f56df74c6085a037c6be1f0.min.js:0
+[   26193ms] [ERROR] Failed to load resource: the server responded with a status of 451 () @ https://api.rlcdn.com/api/identity/envelope?pid=13452:0
+[   26880ms] [LOG] Ad Slots:  {active: Array(1), adSlots: Array(1)} @ https://cadmus.script.ac/d2uap9jskdzp2/script.js:0
+[   26881ms] [WARNING] [GPT] PubAdsService.setTargeting is deprecated, use googletag.setConfig({targeting: ...}) instead.
+https://goo.gle/gpt-message#170 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202610150101/pubads_impl.js?cb=122881693:22
+[   26882ms] [LOG] Ad Slots:  {active: Array(1), adSlots: Array(2)} @ https://cadmus.script.ac/d2uap9jskdzp2/script.js:0
+[   27457ms] Uncaught Error: IMA SDK is either not loaded from a google domain or is not a supported version.
+    at <anonymous> (https://imasdk.googleapis.com/js/sdkloader/ima3.js:885:725)
+    at <anonymous> (https://imasdk.googleapis.com/js/sdkloader/ima3.js:886:278)
+[   29564ms] [WARNING] An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing. @ https://cadmus.script.ac/d2uap9jskdzp2/script.js:0
+[   29594ms] [WARNING] [GPT] Slot ad_bnr_btf_04 rendered inside of the viewport.
+https://goo.gle/gpt-message#169 @ https://securepubads.g.doubleclick.net/pagead/managed/js/gpt/m202610150101/pubads_impl.js?cb=122881693:22
+[   29610ms] [WARNING] An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing. @ https://cadmus.script.ac/d2uap9jskdzp2/script.js:0
+[   29617ms] [WARNING] An iframe which has both allow-scripts and allow-same-origin for its sandbox attribute can escape its sandboxing. @ https://cadmus.script.ac/d2uap9jskdzp2/script.js:0
+[   30657ms] [LOG] MMSmartStreaming- Web SDK 2.2.1 @ https://cadmus.script.ac/d2uap9jskdzp2/script.js:0
+[   31959ms] [WARNING] {browserVersion: Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) Ap…KHTML, like Gecko) Chrome/155.0.0.0 Safari/537.36} {file: /index.js} {event: experience_execute_missing_context, _label: WARN} experienceExecute: missing context @ https://edition.cnn.com/:19992
+[   34623ms] [WARNING] It is recommended that a robustness level be specified. Not specifying the robustness level could result in unexpected behavior. @ https://registry.api.cnn.io/bundles/fave/boltPlayer-6e360a3f/boltPlayer:0
+[   35860ms] [ERROR] Player | Player received error, stopping playback session: 0643421a-a996-413d-90eb-f9f8ba8c2c00 code:1K-0043 message: NoKeySystemAvailable: No key system available on device undefined @ https://registry.api.cnn.io/bundles/fave/boltPlayer-6e360a3f/boltPlayer:1363
+[   35884ms] [ERROR] Failed to load resource: net::ERR_SOCKET_NOT_CONNECTED @ https://csync.loopme.me/?pubid=11466&redirect=https%3A%2F%2Fdsum-sec.casalemedia.com%2Frum%3Fcm_dsp_id%3D24%26external_user_id%3D%7Bviewer_token%7D&us_privacy=&gdpr=&gdpr_consent=&gpp=&gpp_sid=:0
