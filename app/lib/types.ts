@@ -15,7 +15,7 @@ export const HOOK_CATEGORIES: HookCategory[] = [
 
 export interface Hook {
   id: string;
-  name: string;
+  name?: string;
   category: HookCategory;
   shortDescription: string;
   longDescription?: string;
